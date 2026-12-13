@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stratadb"
+version = "0.1.0"
+description = "Open-source local and cloud database migration engine and desktop studio"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "pymysql>=1.1.0",
+    "cryptography>=42.0.0",
+    "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+ui = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+]
+desktop = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pywebview>=5.0.0",
+]
+build = [
+    "pyinstaller>=6.10.0",
+    "build>=1.2.0",
+]
+
+[project.scripts]
+strata = "stratadb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stratadb = ["ui_dist/*", "ui_dist/**/*"]

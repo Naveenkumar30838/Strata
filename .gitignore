@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/Strata/
+dist/
+dist_pkg/
+
+# Frontend
+frontend/node_modules/
+src/stratadb/ui_dist/
+
+# Windows Installer output
+installer/output/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.pem
+.env
