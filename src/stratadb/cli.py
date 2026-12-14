@@ -33,7 +33,7 @@ def _cmd_web(args: argparse.Namespace) -> int:
         import uvicorn
         from stratadb.server import app
     except ImportError:
-        print('Web UI dependencies missing. Install with: pip install "stratadb[ui]"')
+        print('Web UI dependencies missing. Install with: pip install "strataofficial[ui]"')
         return 1
 
     url = f"http://{args.host}:{args.port}"
@@ -48,7 +48,7 @@ def _cmd_desktop(_args: argparse.Namespace) -> int:
     try:
         from stratadb.desktop import main as launch_desktop
     except ImportError:
-        print('Desktop dependencies missing. Install with: pip install "stratadb[desktop]"')
+        print('Desktop dependencies missing. Install with: pip install "strataofficial[desktop]"')
         return 1
 
     launch_desktop()
