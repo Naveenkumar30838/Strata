@@ -147,6 +147,10 @@ class MySQLEngine(DatabaseEngine):
 
     def connect_source(self) -> None:
         self.meta_conn = self._connect(self.cfg, include_db=True)
+        with self.meta_conn.cursor() as cur:
+            # Clear ANSI_QUOTES so SHOW CREATE TABLE/VIEW outputs standard backticks.
+            cur.execute("SET SESSION sql_mode = ''")
+            cur.execute("SET SESSION sql_quote_show_create = 1")
         self.stream_conn = self._connect(self.cfg, include_db=True, cursorclass=SSCursor)
 
     def connect_destination(self, log: Callable[[str], None]) -> None:

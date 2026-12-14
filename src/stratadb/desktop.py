@@ -8,25 +8,24 @@ import webview
 from stratadb.server import app
 
 
+_active_window = None
+
+
 class BackgroundUvicorn(uvicorn.Server):
     def install_signal_handlers(self):
         pass
 
 
 class DesktopBridge:
-    def __init__(self):
-        self.window = None
-
     def pick_ca_cert(self) -> str:
-        if self.window is None:
+        if _active_window is None:
             return ""
-        # Supports both pywebview 5.x (OPEN_DIALOG) and 6.x (FileDialog.OPEN).
         dialog_type = (
             webview.FileDialog.OPEN
             if hasattr(webview, "FileDialog")
             else webview.OPEN_DIALOG
         )
-        result = self.window.create_file_dialog(
+        result = _active_window.create_file_dialog(
             dialog_type,
             allow_multiple=False,
             file_types=(
@@ -57,6 +56,8 @@ def wait_for_server(port: int, timeout: float = 10.0) -> None:
 
 
 def main() -> None:
+    global _active_window
+
     port = find_free_port()
 
     config = uvicorn.Config(
@@ -73,7 +74,7 @@ def main() -> None:
     wait_for_server(port)
 
     bridge = DesktopBridge()
-    window = webview.create_window(
+    _active_window = webview.create_window(
         title="Strata — Database Migration Studio",
         url=f"http://127.0.0.1:{port}",
         width=1240,
@@ -82,10 +83,10 @@ def main() -> None:
         background_color="#0d1117",
         js_api=bridge,
     )
-    bridge.window = window
 
     try:
         webview.start(gui="edgechromium")
     finally:
+        _active_window = None
         server.should_exit = True
         server_thread.join(timeout=3.0)
