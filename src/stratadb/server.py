@@ -14,7 +14,7 @@ from stratadb.engines import get_engine_class, list_engine_metadata
 from stratadb.models import ConnectionConfig, MigrationRequest, UriParseRequest
 
 
-app = FastAPI(title="Strata API", version="0.1.0")
+app = FastAPI(title="Strata API", version="0.1.1")
 job_manager = JobManager()
 
 app.add_middleware(

@@ -5,7 +5,7 @@ from stratadb.core.runner import run_migration
 from stratadb.engines import available_engines, get_engine_class
 from stratadb.models import ConnectionConfig, MigrationOptions
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",
