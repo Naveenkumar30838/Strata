@@ -53,3 +53,58 @@ pip install "strataofficial[ui]"
 
 # With native Windows desktop window (Edge WebView2)
 pip install "strataofficial[desktop]"
+```
+
+---
+
+## Demo Code
+
+### Python Library (`import stratadb`)
+
+```python
+import stratadb
+
+# 1. Test source and destination connections
+print(stratadb.test_connection("mysql://avnadmin:password@src-host.aivencloud.com:17478/defaultdb?ssl-mode=REQUIRED"))
+print(stratadb.test_connection("mysql://root:password@127.0.0.1:3306/local_backup"))
+
+# 2. Configure migration options
+options = stratadb.MigrationOptions(
+    drop_existing=True,   # Drop existing tables/views on destination before writing
+    copy_views=True,      # Migrate SQL views
+    copy_triggers=True,   # Migrate triggers
+    batch_size=1000,      # Rows inserted per batch
+)
+
+# 3. Move the entire database
+stratadb.migrate(
+    source="mysql://avnadmin:password@src-host.aivencloud.com:17478/defaultdb?ssl-mode=REQUIRED",
+    destination="mysql://root:password@127.0.0.1:3306/local_backup",
+    options=options,
+    on_log=print,
+    on_progress=lambda pct, msg: print(f"[{int(pct * 100)}%] {msg}"),
+)
+```
+
+### CLI Commands
+
+```bash
+# Test a database connection URI
+strata test --uri "mysql://root:password@127.0.0.1:3306/local_backup"
+
+# Migrate a full database from terminal
+strata migrate \
+  --from "mysql://avnadmin:password@src-host:17478/defaultdb?ssl-mode=REQUIRED" \
+  --to "mysql://root:password@dst-host:3306/target_db" \
+  --batch-size 1000
+
+# Launch Browser UI or Native Desktop Window
+strata web
+strata desktop
+```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Naveen Kumar.
